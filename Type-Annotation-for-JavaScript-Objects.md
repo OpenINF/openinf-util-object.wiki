@@ -1,10 +1,9 @@
-# TypeScript Type Annotation for JavaScript Objects
+## TypeScript Type Annotation for JavaScript Objects
 
 > **&#x26A0;&#xFE0E; Anti-pattern:**  
 > Use of a banned type detected <sup>JS-0296</sup>
 
-Description
------------
+### Description
 
 Some builtin types have aliases, some types are considered dangerous or harmful. It's often a good idea to ban certain types to help with consistency and safety.
 
@@ -22,10 +21,9 @@ It includes a set of "best practices", intended to provide safety and standardiz
 *   Avoid the `object` type, as it is currently hard to use due to not being able to assert that keys exist.
     
 
-Examples
---------
+### Examples
 
-### Bad Practice
+#### Bad Practice
 
 ```typescript
 // use of upper-case primitives
@@ -45,7 +43,7 @@ const curly1: {} = 1;
 const curly2: {} = { a: "string" };
 ```
 
-### Recommended
+#### Recommended
 
 ```typescript
 // use lower-case primitives for consistency
