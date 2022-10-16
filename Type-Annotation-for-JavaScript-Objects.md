@@ -5,21 +5,23 @@
 
 ### Description
 
-Some builtin types have aliases, some types are considered dangerous or harmful. It's often a good idea to ban certain types to help with consistency and safety.
+As some standard built-in JavaScript objects are considered dangerous or harmful, some built-in types have aliases. The practice of banning certain types is often a good idea to help improve consistency and safety.
 
-It includes a set of "best practices", intended to provide safety and standardization in your codebase:
+This rule includes a set of "best practices" intended to provide safety and standardization in our codebase:
 
-*   Don't use the upper-case primitive types, you should use the lower-case types for consistency.
-    
+*   Don't use the upper-case primitive types; lower-case types should be used for consistency:
+    *   `Object` -> `object`
+    *   `Number` -> `number`
+    *   `String` -> `string`
+    *   `BigInt` -> `bigint`
+    *   `Symbol` -> `symbol`
+    *   `Boolean` -> `boolean`
 *   Avoid the `Function` type, as it provides little safety for the following reasons:
-    
-    *   It provides no type safety when calling the value, which means it's easy to provide the wrong arguments.
-    *   It accepts class declarations, which will fail when called, as they are called without the `new` keyword.
-*   Avoid the `Object` and `{}` types, as they mean "any non-nullish value".
-    
-    *   This is a point of confusion for many developers, who think it means "any object type".
-*   Avoid the `object` type, as it is currently hard to use due to not being able to assert that keys exist.
-    
+    *   It provides no type safety when calling the value, which means it's easy to provide the wrong arguments
+    *   It accepts class declarations, which will fail when called, as they are called without the `new` keyword
+*   Avoid the `Object` and `{}` types, as they mean "any non-nullish value"
+    *   This is a point of confusion for many developers, who think it means "any object type"
+*   Avoid the `object` type if able, as it's currently hard to use due to not being able to assert that keys exist
 
 ### Examples
 
@@ -63,5 +65,4 @@ const capitalObj2: { a: string } = { a: "string" };
 
 const curly1: number = 1;
 const curly2: Record<"a", string> = { a: "string" };
-
 ```
