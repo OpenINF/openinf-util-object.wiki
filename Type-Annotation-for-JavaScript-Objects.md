@@ -28,9 +28,19 @@ This rule includes a set of "best practices" intended to provide safety and stan
 
 > &#x24E7; Avoid the `object` type if able, as it's currently hard to use due to not being able to assert that keys exist.
 
+Purposely select the lowercase `object` type _instead_ of the capitalized `Object` type when:
+
+- The variable in question being annotated doesn't inherit from `Object.prototype`[^1][]
+
+> &#x24D8;&nbsp; Better still would be to define the object's shape, but if it can be anything  
+> &#x24D8;&nbsp; `object` is better than `any`
+
+> &#x24D8;&nbsp; `unknown` is better than `any`  
+> &#x26A0;&#xFE0E; You can assign `any` values to `unknown` type variables, but you cannot use them before doing a type check or type assertion.
+
 <br />
 
-> &#x26A0;&#xFE0E; Don't use `Object` as a type. Use `{}` instead.
+> &#x26A0;&#xFE0E; Don't use `Object` as a type. Maybe use `{}` instead? Object literal expressions should be populated, though.
 
 <br />
 
@@ -88,3 +98,5 @@ const capitalObj2: { a: string } = { a: "string" };
 const curly1: number = 1;
 const curly2: Record<"a", string> = { a: "string" };
 ```
+
+[^1]: https://github.com/nodejs/node/pull/39240/files#r755195032
