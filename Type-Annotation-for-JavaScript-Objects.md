@@ -5,7 +5,14 @@
 
 ### Description
 
-As some standard built-in JavaScript objects are considered dangerous or harmful, some built-in types have aliases. The practice of banning certain types is often a good idea to help improve consistency and safety.
+As some standard built-in JavaScript objects are considered dangerous or harmful, some built-in types have aliases.  
+The practice of banning certain types is often a good idea to help improve consistency and safety.
+
+**Applies to:** TypeScript  
+**Reported by:** TSLint
+
+This rule bans specific types from being used. Does not ban the corresponding runtime objects from being used.  
+It takes a list of `["regex", "optional explanation here"]`, which bans types that match `regex`.
 
 This rule includes a set of "best practices" intended to provide safety and standardization in our codebase:
 
@@ -16,12 +23,27 @@ This rule includes a set of "best practices" intended to provide safety and stan
     *   `BigInt` -> `bigint`
     *   `Symbol` -> `symbol`
     *   `Boolean` -> `boolean`
+
+<br />
+
+> &#x24E7; Avoid the `object` type if able, as it's currently hard to use due to not being able to assert that keys exist.
+
+<br />
+
+> &#x26A0;&#xFE0E; Don't use `Object` as a type. Use `{}` instead.
+
+<br />
+
+> &#x26A0;&#xFE0E; Avoid the both `Object` and `{}` types, as they mean "any non-nullish value".  
+> &#x24D8;&nbsp; This is a point of confusion for many developers, who think it means "any object type".
+
+<br />
+
 *   Avoid the `Function` type, as it provides little safety for the following reasons:
     *   It provides no type safety when calling the value, which means it's easy to provide the wrong arguments
     *   It accepts class declarations, which will fail when called, as they are called without the `new` keyword
-*   Avoid the `Object` and `{}` types, as they mean "any non-nullish value"
-    *   This is a point of confusion for many developers, who think it means "any object type"
-*   Avoid the `object` type if able, as it's currently hard to use due to not being able to assert that keys exist
+
+<br />
 
 ### Examples
 
