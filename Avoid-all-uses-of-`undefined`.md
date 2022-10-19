@@ -15,7 +15,7 @@ function doSomething(data) {
 }
 ```
 
-Because undefined can be overwritten or shadowed, reading undefined can give an unexpected value. (This is not the case for null, which is a keyword that always produces the same value.) To guard against this, you can avoid all uses of undefined.
+Because undefined can be overwritten or shadowed, reading undefined can give an unexpected value. (This is not the case for `null`, which is a keyword that always produces the same value.) To guard against this, you can avoid all uses of `undefined`.
 
 This ensures that undefined will always hold its original, expected value.
 
